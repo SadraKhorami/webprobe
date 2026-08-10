@@ -1,0 +1,9 @@
+{
+  "name": "@webprobe/test-webapp",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "fastify": "^5.5.0"
+  }
+}

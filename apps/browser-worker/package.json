@@ -1,0 +1,16 @@
+{
+  "name": "@webprobe/browser-worker",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@webprobe/browser": "1.0.0",
+    "@webprobe/core": "1.0.0",
+    "@webprobe/contracts": "1.0.0",
+    "@webprobe/database": "1.0.0",
+    "@webprobe/execution": "1.0.0",
+    "@webprobe/queue": "1.0.0",
+    "bullmq": "^5.58.5",
+    "pino": "^9.9.0"
+  }
+}
