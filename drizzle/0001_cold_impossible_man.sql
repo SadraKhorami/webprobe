@@ -1,0 +1,1 @@
+CREATE UNIQUE INDEX "usage_run_idx" ON "usage_records" USING btree ("run_id");

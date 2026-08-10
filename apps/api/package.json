@@ -1,0 +1,20 @@
+{
+  "name": "@webprobe/api",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@webprobe/contracts": "1.0.0",
+    "@webprobe/core": "1.0.0",
+    "@webprobe/database": "1.0.0",
+    "@webprobe/execution": "1.0.0",
+    "@webprobe/queue": "1.0.0",
+    "@fastify/cors": "^11.1.0",
+    "@fastify/rate-limit": "^10.3.0",
+    "@fastify/swagger": "^9.5.1",
+    "@fastify/swagger-ui": "^6.1.1",
+    "@sinclair/typebox": "^0.34.38",
+    "fastify": "^5.5.0",
+    "ioredis": "^5.7.0"
+  }
+}
