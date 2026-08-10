@@ -1,0 +1,12 @@
+{
+  "current": "v1",
+  "versions": [
+    {
+      "id": "v1",
+      "label": "v1",
+      "release": "v1.0.0",
+      "status": "current",
+      "source": "."
+    }
+  ]
+}
