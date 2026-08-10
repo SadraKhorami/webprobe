@@ -1,0 +1,18 @@
+export const PLATFORM_LIMITS = {
+  executionTimeoutMs: 60_000,
+  navigationTimeoutMs: 30_000,
+  actionTimeoutMs: 15_000,
+  maxActions: 50,
+  maxMocks: 30,
+  maxExtractionFields: 100,
+  maxSelectorLength: 1_000,
+  maxCaptureBodyBytes: 1_000_000,
+  maxResponseBytes: 5_000_000,
+  maxScreenshotPixels: 20_000_000,
+  maxCrawlPages: 100,
+  maxCrawlDepth: 4,
+  maxSessionNameLength: 100,
+  maxSessionTtlSeconds: 86_400,
+  maxArtifactBytes: 100_000_000,
+  webhookTimeoutMs: 10_000,
+} as const;

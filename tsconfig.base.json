@@ -1,0 +1,32 @@
+{
+  "compilerOptions": {
+    "target": "ES2023",
+    "lib": ["ES2024", "DOM", "DOM.Iterable"],
+    "module": "NodeNext",
+    "moduleResolution": "NodeNext",
+    "baseUrl": ".",
+    "paths": {
+      "@webprobe/browser": ["packages/browser/src/index.ts"],
+      "@webprobe/contracts": ["packages/contracts/src/index.ts"],
+      "@webprobe/core": ["packages/core/src/index.ts"],
+      "@webprobe/database": ["packages/database/src/index.ts"],
+      "@webprobe/execution": ["packages/execution/src/index.ts"],
+      "@webprobe/queue": ["packages/queue/src/index.ts"],
+      "@webprobe/sdk": ["packages/sdk/src/index.ts"]
+    },
+    "strict": true,
+    "noUncheckedIndexedAccess": true,
+    "exactOptionalPropertyTypes": true,
+    "noImplicitOverride": true,
+    "useUnknownInCatchVariables": true,
+    "verbatimModuleSyntax": true,
+    "esModuleInterop": true,
+    "allowSyntheticDefaultImports": true,
+    "declaration": true,
+    "declarationMap": true,
+    "sourceMap": true,
+    "composite": true,
+    "skipLibCheck": true
+  },
+  "exclude": ["**/*.test.ts", "**/*.spec.ts"]
+}

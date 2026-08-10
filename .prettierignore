@@ -1,0 +1,9 @@
+node_modules
+dist
+docs-dist
+coverage
+playwright-report
+test-results
+drizzle/meta
+docs/public/openapi.json
+*.tsbuildinfo

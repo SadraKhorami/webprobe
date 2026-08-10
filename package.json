@@ -1,0 +1,54 @@
+{
+  "name": "webprobe",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Programmable web execution, scraping, inspection, and QA API",
+  "type": "module",
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "packageManager": "npm@11",
+  "workspaces": [
+    "apps/*",
+    "packages/*",
+    "fixtures/*"
+  ],
+  "scripts": {
+    "build": "tsc -b",
+    "typecheck": "tsc -b --pretty false && tsc --noEmit -p tsconfig.tests.json --pretty false",
+    "format": "prettier --write . --ignore-unknown",
+    "format:check": "prettier --check . --ignore-unknown",
+    "dev:api": "cross-env NODE_OPTIONS=--conditions=development tsx watch apps/api/src/main.ts",
+    "dev:worker": "cross-env NODE_OPTIONS=--conditions=development tsx watch apps/browser-worker/src/main.ts",
+    "dev:fixture": "cross-env NODE_OPTIONS=--conditions=development tsx fixtures/test-webapp/src/main.ts",
+    "start:api": "node apps/api/dist/main.js",
+    "start:worker": "node apps/browser-worker/dist/main.js",
+    "test": "cross-env NODE_OPTIONS=--conditions=development vitest run",
+    "test:unit": "cross-env NODE_OPTIONS=--conditions=development vitest run packages",
+    "test:e2e": "cross-env NODE_OPTIONS=--conditions=development vitest run tests",
+    "test:coverage": "cross-env NODE_OPTIONS=--conditions=development vitest run --coverage",
+    "test:browser": "cross-env NODE_OPTIONS=--conditions=development playwright test",
+    "db:migrate": "cross-env NODE_OPTIONS=--conditions=development tsx packages/database/src/migrate.ts",
+    "db:bootstrap": "cross-env NODE_OPTIONS=--conditions=development tsx packages/database/src/bootstrap.ts",
+    "docs:dev": "npm run docs:build && tsx scripts/serve-docs.ts",
+    "docs:build": "tsx scripts/build-docs.ts",
+    "docs:preview": "tsx scripts/serve-docs.ts",
+    "openapi:generate": "cross-env NODE_OPTIONS=--conditions=development tsx apps/api/src/generate-openapi.ts"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.55.0",
+    "@types/node": "^24.3.0",
+    "@types/pg": "^8.15.5",
+    "@vitest/coverage-v8": "^4.1.10",
+    "cross-env": "^10.0.0",
+    "highlight.js": "^11.11.1",
+    "marked": "^16.2.1",
+    "marked-gfm-heading-id": "^4.1.2",
+    "marked-highlight": "^2.2.2",
+    "mermaid": "^11.16.1",
+    "prettier": "^3.6.2",
+    "tsx": "^4.20.5",
+    "typescript": "^5.9.2",
+    "vitest": "^4.1.10"
+  }
+}
