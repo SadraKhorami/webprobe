@@ -76,6 +76,6 @@ The documentation build publishes the current contract at `/v1/` and `/v1/openap
 
 ## Scope
 
-V1 is API-first. Features such as registration, billing, dashboards, multi-region orchestration, CAPTCHA bypass, stealth/evasion, offensive scanning, and AI capabilities are planned and will be added in future releases. See [Architecture](https://sadrakhorami.github.io/webprobe/v1/architecture.html) for the full boundary map and [Security](https://sadrakhorami.github.io/webprobe/v1/security.html) for target restrictions.
+V1 is API-first. Features such as registration, dashboards, multi-region orchestration, CAPTCHA bypass, stealth/evasion, offensive scanning, and AI capabilities are planned and will be added in future releases. See [Architecture](https://sadrakhorami.github.io/webprobe/v1/architecture.html) for the full boundary map and [Security](https://sadrakhorami.github.io/webprobe/v1/security.html) for target restrictions.
 
 Developed by Sadra Khorami.
