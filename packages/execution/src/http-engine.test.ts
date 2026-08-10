@@ -1,6 +1,16 @@
 import { describe, expect, it, vi } from "vitest";
 import { UrlPolicy } from "@webprobe/core";
 import { HttpEngine } from "./http-engine.js";
+
+class TestUrlPolicy extends UrlPolicy {
+  constructor() {
+    super(true);
+  }
+  override async assertAllowed(value: string): Promise<URL> {
+    return new URL(value);
+  }
+}
+
 describe("HTTP engine", () => {
   it("shapes requests, extracts HTML, and reports assertion state", async () => {
     const fetchMock = vi.fn<typeof fetch>(async (_url, init) => {
@@ -11,7 +21,7 @@ describe("HTTP engine", () => {
       });
     });
     const engine = new HttpEngine({
-      urlPolicy: new UrlPolicy(true),
+      urlPolicy: new TestUrlPolicy(),
       fetch: fetchMock,
     });
     const result = await engine.execute("run_test", {

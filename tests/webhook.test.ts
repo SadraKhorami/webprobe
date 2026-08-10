@@ -2,6 +2,15 @@ import { describe, expect, it, vi } from "vitest";
 import { UrlPolicy } from "@webprobe/core";
 import { deliverWebhook } from "../apps/browser-worker/src/webhook.js";
 
+class TestUrlPolicy extends UrlPolicy {
+  constructor() {
+    super(true);
+  }
+  override async assertAllowed(value: string): Promise<URL> {
+    return new URL(value);
+  }
+}
+
 describe("webhook redirect policy", () => {
   it("does not follow redirects or resend signed payloads", async () => {
     const fetchMock = vi.fn(
@@ -28,7 +37,7 @@ describe("webhook redirect policy", () => {
         timings: { total_ms: 1 },
       },
       "0123456789abcdef",
-      new UrlPolicy(true),
+      new TestUrlPolicy(),
       async (_attempt, status, error) => {
         attempts.push({
           ...(status ? { status } : {}),
