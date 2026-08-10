@@ -20,6 +20,7 @@ interface VersionManifest {
 
 const sourceRoot = resolve("docs");
 const outputRoot = resolve("docs-dist");
+const basePath = normalizeBasePath(process.env.DOCS_BASE_PATH ?? "");
 const manifest = JSON.parse(
   await readFile(resolve(sourceRoot, "versions.json"), "utf8"),
 ) as VersionManifest;
@@ -95,7 +96,8 @@ await mkdir(outputRoot, { recursive: true });
 for (const version of manifest.versions) await buildVersion(version);
 
 const current = manifest.versions.find(({ id }) => id === manifest.current)!;
-const currentRedirect = `<!doctype html><html><head><meta charset="utf-8"><meta http-equiv="refresh" content="0;url=/${manifest.current}/"><link rel="canonical" href="/${manifest.current}/"></head><body><a href="/${manifest.current}/">Open WebProbe ${current.release} · API ${current.label} documentation</a></body></html>`;
+const currentUrl = docsUrl(`/${manifest.current}/`);
+const currentRedirect = `<!doctype html><html><head><meta charset="utf-8"><meta http-equiv="refresh" content="0;url=${currentUrl}"><link rel="canonical" href="${currentUrl}"></head><body><a href="${currentUrl}">Open WebProbe ${current.release} · API ${current.label} documentation</a></body></html>`;
 const css = `${await readFile(resolve(sourceRoot, "site.css"), "utf8")}\n${await readFile(resolve("node_modules/highlight.js/styles/github-dark.min.css"), "utf8")}`;
 await Promise.all([
   writeFile(resolve(outputRoot, "index.html"), currentRedirect),
@@ -126,7 +128,7 @@ async function buildVersion(version: DocsVersion): Promise<void> {
     groups
       .map(
         ([group, entries]) =>
-          `<h3>${group}</h3>${entries.map(([label, slug]) => `<a class="${slug === active ? "active" : ""}" href="/${version.id}/${slug === "index" ? "" : `${slug}.html`}">${label}</a>`).join("")}`,
+          `<h3>${group}</h3>${entries.map(([label, slug]) => `<a class="${slug === active ? "active" : ""}" href="${docsUrl(`/${version.id}/${slug === "index" ? "" : `${slug}.html`}`)}">${label}</a>`).join("")}`,
       )
       .join("");
   const versionOptions = manifest.versions
@@ -143,12 +145,14 @@ async function buildVersion(version: DocsVersion): Promise<void> {
     const markdown = renderMermaidBlocks(
       (await readFile(resolve(source, file), "utf8")).replace(
         /\]\(\.\/([^)]+)\.md\)/g,
-        `](/${version.id}/$1.html)`,
+        `](${docsUrl(`/${version.id}/$1.html`)})`,
       ),
     );
     const content = await marked.parse(markdown);
-    const canonicalPath = `/${version.id}/${slug === "index" ? "" : `${slug}.html`}`;
-    const html = `<!doctype html><html lang="en" data-docs-version="${version.id}" data-docs-page="${slug}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="WebProbe ${version.release} · API ${version.label} programmable web execution and QA API documentation"><title>${slug === "index" ? `WebProbe ${version.release} · API ${version.label} Documentation` : `${slug.replaceAll("-", " ")} · WebProbe ${version.release}`}</title><link rel="canonical" href="${canonicalPath}"><link rel="icon" href="/mark.svg"><link rel="stylesheet" href="/site.css"></head><body><header class="top"><a class="brand" href="/${version.id}/"><img src="/mark.svg" alt=""><span>WebProbe</span></a><select class="version" aria-label="Documentation version">${versionOptions}</select><div class="search"><input id="search" type="search" placeholder="Search navigation…" aria-label="Search documentation"></div><button class="theme" aria-label="Toggle color theme">◐</button></header><div class="shell"><aside class="side"><nav>${navigation(slug)}</nav></aside><main><div class="version-badge">WebProbe ${version.release} · API ${version.label}</div>${content}</main></div><script src="/mermaid.min.js"></script><script src="/site.js"></script></body></html>`;
+    const canonicalPath = docsUrl(
+      `/${version.id}/${slug === "index" ? "" : `${slug}.html`}`,
+    );
+    const html = `<!doctype html><html lang="en" data-docs-version="${version.id}" data-docs-page="${slug}" data-docs-base="${basePath}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="WebProbe ${version.release} · API ${version.label} programmable web execution and QA API documentation"><title>${slug === "index" ? `WebProbe ${version.release} · API ${version.label} Documentation` : `${slug.replaceAll("-", " ")} · WebProbe ${version.release}`}</title><link rel="canonical" href="${canonicalPath}"><link rel="icon" href="${docsUrl("/mark.svg")}"><link rel="stylesheet" href="${docsUrl("/site.css")}"></head><body><header class="top"><a class="brand" href="${docsUrl(`/${version.id}/`)}"><img src="${docsUrl("/mark.svg")}" alt=""><span>WebProbe</span></a><select class="version" aria-label="Documentation version">${versionOptions}</select><div class="search"><input id="search" type="search" placeholder="Search navigation…" aria-label="Search documentation"></div><button class="theme" aria-label="Toggle color theme">◐</button></header><div class="shell"><aside class="side"><nav>${navigation(slug)}</nav></aside><main><div class="version-badge">WebProbe ${version.release} · API ${version.label}</div>${content}</main></div><script src="${docsUrl("/mermaid.min.js")}"></script><script src="${docsUrl("/site.js")}"></script></body></html>`;
     await writeFile(
       resolve(output, slug === "index" ? "index.html" : `${slug}.html`),
       html,
@@ -158,6 +162,15 @@ async function buildVersion(version: DocsVersion): Promise<void> {
     resolve(sourceRoot, "public", "openapi.json"),
     resolve(output, "openapi.json"),
   );
+}
+
+function normalizeBasePath(value: string): string {
+  if (!value || value === "/") return "";
+  return `/${value.replace(/^\/+|\/+$/g, "")}`;
+}
+
+function docsUrl(path: string): string {
+  return `${basePath}${path.startsWith("/") ? path : `/${path}`}`;
 }
 
 function renderMermaidBlocks(markdown: string): string {

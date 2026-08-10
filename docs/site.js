@@ -47,5 +47,6 @@ search.addEventListener("input", () => {
 const version = document.querySelector(".version");
 version?.addEventListener("change", () => {
   const page = document.documentElement.dataset.docsPage;
-  location.href = `/${version.value}/${page === "index" ? "" : `${page}.html`}`;
+  const base = document.documentElement.dataset.docsBase || "";
+  location.href = `${base}/${version.value}/${page === "index" ? "" : `${page}.html`}`;
 });
