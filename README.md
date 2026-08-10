@@ -59,7 +59,7 @@ npm run dev:worker
 npm run dev:api
 ```
 
-Provision an API client and hashed API key in PostgreSQL before calling `/v1` routes. See [Getting Started](https://sadrakhorami.github.io/webprobe/v1/getting-started.html) and [Development](https://sadrakhorami.github.io/webprobe/v1/development.html).
+Provision an API client and hashed API key in PostgreSQL before calling `/v1` routes. See [Getting Started](https://github.com/SadraKhorami/webprobe/blob/main/docs/getting-started.md) and [Development](https://github.com/SadraKhorami/webprobe/blob/main/docs/development.md).
 
 ## Quality gates
 
@@ -76,6 +76,6 @@ The documentation build publishes the current contract at `/v1/` and `/v1/openap
 
 ## Scope
 
-V1 is API-first. Features such as registration, billing, dashboards, multi-region orchestration, CAPTCHA bypass, stealth/evasion, offensive scanning, and AI capabilities are planned and will be added in future releases. See [Architecture](https://sadrakhorami.github.io/webprobe/v1/architecture.html) for the full boundary map and [Security](https://sadrakhorami.github.io/webprobe/v1/security.html) for target restrictions.
+V1 is API-first. Features such as registration, billing, dashboards, multi-region orchestration, CAPTCHA bypass, stealth/evasion, offensive scanning, and AI capabilities are planned and will be added in future releases. See [Architecture](https://github.com/SadraKhorami/webprobe/blob/main/docs/architecture.md) for the full boundary map and [Security](https://github.com/SadraKhorami/webprobe/blob/main/docs/security.md) for target restrictions.
 
 Developed by Sadra Khorami.
