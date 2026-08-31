@@ -11,6 +11,6 @@
     "@webprobe/execution": "1.0.0",
     "@webprobe/queue": "1.0.0",
     "bullmq": "^5.58.5",
-    "pino": "^9.9.0"
+    "pino": "^10.3.1"
   }
 }
