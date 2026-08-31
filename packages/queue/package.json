@@ -17,6 +17,6 @@
   "dependencies": {
     "@webprobe/contracts": "1.0.0",
     "@webprobe/core": "1.0.0",
-    "bullmq": "^5.58.5"
+    "bullmq": "^6.3.1"
   }
 }
