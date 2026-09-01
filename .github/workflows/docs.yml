@@ -34,7 +34,7 @@ jobs:
       - run: npm run docs:build
         env:
           DOCS_BASE_PATH: /webprobe
-      - uses: actions/upload-pages-artifact@v4
+      - uses: actions/upload-pages-artifact@v5
         with:
           path: docs-dist
 
