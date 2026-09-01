@@ -30,7 +30,7 @@ jobs:
           node-version: 24
           cache: npm
       - run: npm ci --ignore-scripts
-      - uses: actions/configure-pages@v5
+      - uses: actions/configure-pages@v6
       - run: npm run docs:build
         env:
           DOCS_BASE_PATH: /webprobe
